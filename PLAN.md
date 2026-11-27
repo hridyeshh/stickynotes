@@ -333,8 +333,8 @@ Its redirect URI is `http://localhost:3000/api/auth/callback/google`, so stop pa
       what to do now. "Add to Chrome" opens the store listing (`STORE_URL` in `components/setup.tsx`) in a new tab, on
       onboarding and on the connect page when it can't find the extension; "I've added it" reloads, since the
       extension only greets pages loaded after it.
-  - **Footer and 404:** the public footer is an amber slab with the name pressed in, and credits "a PaperBoxd
-    production" (links to paperboxd.in). The 404 (`app/not-found.tsx`)
+  - **Footer and 404:** the public footer is an amber slab with the name pressed in, and credits "a thefaber
+    production" (links to thefaber.in, the studio's site; it said PaperBoxd until 2026-11-28). The 404 (`app/not-found.tsx`)
     is a loose-leaf page with page 404 torn out at the binding: its stub keeps the first letters of each line.
   - **CTAs:** they say "Get started free" and go to sign-in until the Web Store listing exists (phase 7).
   - **Checked:** in headless Chrome at 1440, 1024, 490 and 390 wide; onboarding and connect through an unauthenticated

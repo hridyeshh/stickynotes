@@ -701,4 +701,4 @@ Most are marked with a `ponytail:` comment where they live.
 ## Contact
 
 **Email:** contact@paperboxd.in  
-**Website:** [stickynotes.in](https://www.stickynotes.in), a [PaperBoxd](https://paperboxd.in) production
+**Website:** [stickynotes.in](https://www.stickynotes.in), a [thefaber](https://thefaber.in) production

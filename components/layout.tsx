@@ -50,7 +50,7 @@ export function SiteFooter() {
         <text x="0" y="192" textLength="1000" lengthAdjust="spacingAndGlyphs">stickynotes</text>
       </svg>
       <div className="footer-fine">
-        <span>© 2026 stickynotes, a <a href="https://paperboxd.in">PaperBoxd</a> production</span>
+        <span>© 2026 stickynotes, a <a href="https://thefaber.in">thefaber</a> production</span>
         <span>Nothing is sent until you save a note.</span>
       </div>
     </footer>
