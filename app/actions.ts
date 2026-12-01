@@ -27,6 +27,20 @@ export async function setAvatar(avatar: string): Promise<Result> {
   }
 }
 
+/** The consent page's Allow (app/connect/puzzlecafe): a one-time code from the API, then back to puzzlecafe with it.
+ *  Failing, the page again with an error. */
+export async function allowPuzzlecafe(form: FormData) {
+  const state = String(form.get("state") ?? "");
+  const again = `/connect/puzzlecafe?state=${encodeURIComponent(state)}&error=1`;
+  let to = "";
+  try {
+    ({ redirect: to } = await api<{ redirect: string }>("/api/v1/connections/puzzlecafe/code", { method: "POST", token: await token(), body: { state } }));
+  } catch (e) {
+    console.error("puzzlecafe code failed", e);
+  }
+  redirect(/^https?:\/\//.test(to) ? to : again);
+}
+
 /** Mints a single-use code for the extension's PKCE challenge (/extension/connect). */
 export async function createExtensionCode(challenge: string): Promise<{ code?: string; error?: string }> {
   try {
@@ -120,6 +134,15 @@ export async function disconnectDevice(formData: FormData) {
   const id = String(formData.get("id") ?? "");
   await api(`/api/v1/devices/${encodeURIComponent(id)}`, { method: "DELETE", token: await token() }).catch((e) =>
     console.error("disconnect failed", e),
+  );
+  revalidatePath("/settings");
+}
+
+/** Settings' Connected apps: the app can add no more notes (the ones it added stay). */
+export async function disconnectApp(formData: FormData) {
+  const client = String(formData.get("client") ?? "");
+  await api(`/api/v1/connections/${encodeURIComponent(client)}`, { method: "DELETE", token: await token() }).catch((e) =>
+    console.error("disconnect app failed", e),
   );
   revalidatePath("/settings");
 }

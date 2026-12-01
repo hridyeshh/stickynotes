@@ -263,6 +263,27 @@ Its redirect URI is `http://localhost:3000/api/auth/callback/google`, so stop pa
     - Host permission (the API origin): sync notes with the user's account. No remote code.
   - Then Edge Add-ons with the same zip (tests excluded).
 
+### puzzlecafe connection (backend built 2026-11-29, from puzzlecafe's Phase 7.3; consent page and connected apps built 2026-12-02; deploy left)
+puzzlecafe's Topic of the day can "Make notes" here for users who allow it. Backend: migration 5 and
+`internal/connections` (how it works: that package's comment and `../puzzlecafe/PLAN.md`, 7.3). Each topic is summarised
+once (shared by every reader who saves it) and filed as a source with a note per point under the user's topic "Fun
+fact · Topic of the day". The site's part: the consent page `/connect/puzzlecafe?state=…` on the site (signed in, or sign in
+first; Allow calls `POST /api/v1/connections/puzzlecafe/code` {state} and goes to the `redirect` it returns; Not now
+goes back to puzzlecafe), connected apps on the account page (`GET /api/v1/connections`, `DELETE
+/api/v1/connections/puzzlecafe`), and `PUZZLECAFE_CLIENT_SECRET` (and `PUZZLECAFE_SITE_URL` locally) on Railway.
+Design: option A's consent page on puzzlecafe's Phase 7 canvas (Cormorant and Lora, accent #b68235).
+Consent page built 2026-12-02 (uncommitted): `app/connect/puzzlecafe/page.tsx` on the sign-in page's nameplate card;
+middleware covers `/connect/:path*`, so a signed-out reader goes through `/signin?next=` and back (a reader without an
+account makes one on the way). Allow is `allowPuzzlecafe` in `app/actions.ts` (an error comes back as `?error=1`);
+Cancel goes to `PUZZLECAFE_URL/?topic` (`lib/site.ts`). puzzlecafe's icon is `public/apps/puzzlecafe.png`. Checked: tsc,
+lint, 29 tests, build. "Not you?" from the design is left out. Allow is in the accent (the design's), Cancel plain.
+Connected apps built 2026-12-02 (uncommitted): Settings lists them after Devices, only when there is one (an API without
+`/connections` shows none), with Disconnect (`disconnectApp`). Seen 2026-12-02 against both local backends with a
+shared secret (headless Chrome, desktop and 390 px): signed out goes to `/signin?next=` and back; Allow lands on
+puzzlecafe's `?stickynotes_code=&state=`, which connects (its `/me` says stickynotes); no state disables Allow;
+Settings shows puzzlecafe and Disconnect removes it. The backend with connections is deployed (2026-12-02) with
+`PUZZLECAFE_CLIENT_SECRET` set (equal to puzzlecafe's `STICKYNOTES_CLIENT_SECRET`). Left: deploying the site.
+
 ## Bugs in the v1 extension (fixed: the 1st, 2nd and 4th in phase 3, the rest in phase 4)
 - `content.js:11` drops the query string, so HN `item?id=` and YouTube `watch?v=` pages collapse into one note.
 - `content.js:92-102`: every tab read-modify-writes one `pages` blob, so concurrent saves can be lost.

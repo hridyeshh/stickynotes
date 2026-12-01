@@ -37,6 +37,7 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  // Every signed-in page. /s (shared topics) and /sample are public.
-  matcher: ["/library/:path*", "/extension/:path*", "/t/:path*", "/settings", "/onboarding", "/export"],
+  // Every signed-in page (/connect: another app asking; signed out, through sign-in and back). /s (shared topics) and
+  // /sample are public.
+  matcher: ["/library/:path*", "/extension/:path*", "/t/:path*", "/settings", "/onboarding", "/export", "/connect/:path*"],
 };

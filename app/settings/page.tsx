@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Archive, Compass, Download, FileText, LogOut, Monitor, Puzzle, Smartphone } from "lucide-react";
-import { disconnectDevice, signOut } from "@/app/actions";
+import { disconnectApp, disconnectDevice, signOut } from "@/app/actions";
 import { AvatarPicker } from "@/components/avatar-picker";
 import { AppHeader, AvatarImg } from "@/components/layout";
 import { load, type Me } from "@/lib/data";
@@ -10,7 +10,12 @@ import { DeleteAccount, SuggestionsSwitch } from "./settings";
 export const metadata = { title: "Settings · stickynotes" };
 
 export default async function Settings() {
-  const [me, devices] = await Promise.all([load<Me>("/api/v1/me"), load<Device[]>("/api/v1/devices")]);
+  const [me, devices, apps] = await Promise.all([
+    load<Me>("/api/v1/me"),
+    load<Device[]>("/api/v1/devices"),
+    // An API from before connections (no /connections yet) shows none rather than breaking Settings.
+    load<{ client: string; created_at: string }[]>("/api/v1/connections").catch(() => []),
+  ]);
   // oxlint-disable-next-line react/purity -- a server component renders once per request
   const now = Date.now();
   const seed = me.name || me.email;
@@ -78,6 +83,31 @@ export default async function Settings() {
             )}
           </ul>
         </section>
+
+        {apps.length > 0 && (
+          <section className="settings-section">
+            <div>
+              <h2>Connected apps</h2>
+              <p className="settings-note">Apps you allowed to add notes. Disconnecting one stops new notes; the ones it added stay.</p>
+            </div>
+            <ul className="settings-rows">
+              {/* ponytail: puzzlecafe is the only app; a second one brings its own line here. */}
+              {apps.map((a) => (
+                <li key={a.client} className="settings-row">
+                  <img className="settings-icon" src={`/apps/${a.client}.png`} alt="" width={44} height={44} />
+                  <div className="settings-what">
+                    <div className="settings-name">{a.client}</div>
+                    <div className="settings-note">Adds the Topic of the day to <i>Fun fact · Topic of the day</i> when you tap Make notes. Allowed {timeAgo(a.created_at, now)}.</div>
+                  </div>
+                  <form action={disconnectApp}>
+                    <input type="hidden" name="client" value={a.client} />
+                    <button className="btn btn-secondary" aria-label={`Disconnect ${a.client}`}>Disconnect</button>
+                  </form>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {me.suggestions !== undefined && (
           <section className="settings-section">
