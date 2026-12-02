@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Brand } from "@/components/layout";
 
-export const metadata = { title: "Sign in · stickynotes" };
+// Not in search results: every signed-in page sends a crawler here, so without noindex it stood in for the whole site.
+export const metadata = { title: "Sign in · stickynotes", robots: { index: false } };
 
 const ERRORS: Record<string, string> = {
   cancelled: "Sign-in was cancelled.",

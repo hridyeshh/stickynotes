@@ -16,7 +16,7 @@ const script = Playwrite_DK_Loopet({ variable: "--font-loopet" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "stickynotes",
+  title: "stickynotes - Highlights from any page, filed by topic",
   description: DESCRIPTION,
   applicationName: "stickynotes",
   // Every page's link preview: its own title and description, with app/opengraph-image.png.

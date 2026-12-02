@@ -9,7 +9,7 @@ import { DESCRIPTION, SITE_URL } from "@/lib/site";
 import "./landing.css";
 
 export const metadata: Metadata = {
-  title: "stickynotes · Highlights from any page, filed by topic",
+  title: "stickynotes - Highlights from any page, filed by topic",
   alternates: { canonical: "/" },
 };
 
