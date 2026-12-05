@@ -97,6 +97,20 @@ test('applyPull adds, updates and deletes, and keeps the cursor', () => {
   assert.equal(s.cursor, 'c1');
 });
 
+test('a full pull replaces the copy: notes deleted while this browser was away go', () => {
+  const s = SN.emptyStore();
+  SN.addHighlight(s, page(), uuid); // its deletion marker was purged before this browser pulled again
+  s.outbox = [];
+  SN.applyPull(s, {
+    full: true, cursor: 'c2',
+    topics: [{ id: 't2', title: 'Load balancing' }],
+    sources: [{ url: 'https://b.example/', topic_id: 't2', title: 'LB', site: 'b.example' }],
+    highlights: [{ id: 'h2', url: 'https://b.example/', text: 'Spread it.', section: '', anchor: null, created_at: '2026-10-09T08:00:00Z' }],
+  });
+  assert.deepEqual([Object.keys(s.topics), Object.keys(s.sources), Object.keys(s.highlights)], [['t2'], ['https://b.example/'], ['h2']]);
+  assert.equal(s.cursor, 'c2');
+});
+
 test('backups round-trip, v1 files import, non-web pages are skipped', () => {
   const s = SN.emptyStore();
   const at = Date.parse('2026-01-02T03:04:05Z');

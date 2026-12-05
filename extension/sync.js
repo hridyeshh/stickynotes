@@ -128,8 +128,10 @@
   }
 
   /** Merges a pull into the store. Pull only with an empty outbox, so the server's
-   *  copy is never older than a change still waiting here. */
+   *  copy is never older than a change still waiting here. A full pull (a cursor older
+   *  than the deletion markers the server keeps) is the whole live copy: it replaces ours. */
   function applyPull(store, res) {
+    if (res.full) Object.assign(store, { topics: {}, sources: {}, highlights: {} });
     for (const t of res.topics) {
       if (t.deleted) delete store.topics[t.id];
       else store.topics[t.id] = { id: t.id, title: t.title };
